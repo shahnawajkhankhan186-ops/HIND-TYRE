@@ -28,7 +28,6 @@ export default function Accessories() {
   const [formData, setFormData] = useState({
     name: '',
     category: 'Tube',
-    sku: '',
     purchasePriceRupees: '',
     sellingPriceRupees: '',
     gstPercent: 0,
@@ -83,7 +82,6 @@ export default function Accessories() {
     setFormData({
       name: '',
       category: 'Tube',
-      sku: `ACC-${Date.now().toString().slice(-6)}`,
       purchasePriceRupees: '',
       sellingPriceRupees: '',
       gstPercent: 0,
@@ -100,7 +98,6 @@ export default function Accessories() {
     setFormData({
       name: item.name,
       category: item.category,
-      sku: item.sku,
       purchasePriceRupees: (item.purchasePricePaise / 100).toString(),
       sellingPriceRupees: (item.sellingPricePaise / 100).toString(),
       gstPercent: 0,
@@ -127,7 +124,6 @@ export default function Accessories() {
       const payload = {
         name: formData.name,
         category: formData.category,
-        sku: formData.sku.toUpperCase(),
         purchasePricePaise: rupeesToPaise(formData.purchasePriceRupees),
         sellingPricePaise: rupeesToPaise(formData.sellingPriceRupees),
         gstPercent: 0,
@@ -207,7 +203,7 @@ export default function Accessories() {
               <input
                 type="text"
                 className="form-control border-start-0"
-                placeholder="Search accessories by name or SKU..."
+                placeholder="Search accessories by name..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -282,7 +278,7 @@ export default function Accessories() {
       {/* Table */}
       <div className="table-container-card">
         {loading ? (
-          <TableSkeleton rows={6} cols={8} />
+          <TableSkeleton rows={6} cols={7} />
         ) : (
           <div className="table-responsive">
             <table className="table table-custom mb-0">
@@ -290,7 +286,6 @@ export default function Accessories() {
                 <tr>
                   <th>Item Name</th>
                   <th>Category</th>
-                  <th>SKU</th>
                   <th className="text-end">Selling Rate</th>
                   <th className="text-center">{getGodownName('G1')}</th>
                   <th className="text-center">{getGodownName('G2')}</th>
@@ -307,7 +302,6 @@ export default function Accessories() {
                         {item.category}
                       </span>
                     </td>
-                    <td className="text-muted font-monospace extra-small">{item.sku}</td>
                     <td className="text-end font-monospace text-dark fw-bold">
                       {formatRupees(item.sellingPricePaise)}
                     </td>
@@ -377,7 +371,7 @@ export default function Accessories() {
                       />
                     </div>
 
-                    <div className="col-6">
+                    <div className="col-12">
                       <label className="form-label text-dark small fw-semibold">Category</label>
                       <select
                         className="form-select"
@@ -388,17 +382,6 @@ export default function Accessories() {
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
-                    </div>
-
-                    <div className="col-6">
-                      <label className="form-label text-dark small fw-semibold">SKU *</label>
-                      <input
-                        type="text"
-                        className="form-control font-monospace text-uppercase"
-                        value={formData.sku}
-                        onChange={(e) => setFormData({ ...formData, sku: e.target.value.toUpperCase() })}
-                        required
-                      />
                     </div>
 
                     <div className="col-6">

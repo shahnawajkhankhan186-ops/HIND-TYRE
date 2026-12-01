@@ -199,7 +199,7 @@ async function exportReportCSV(req, res, next) {
     }
 
     if (type === 'valuation') {
-      res.write('Type,Brand/Category,Model/Name,Size,SKU,Godown 1 (G1),Godown 2 (G2),Total Quantity,Purchase Rate (INR),Selling Rate (INR),Purchase Valuation (INR),Selling Valuation (INR)\n');
+      res.write('Type,Brand/Category,Model/Name,Size,Material No,Godown 1 (G1),Godown 2 (G2),Total Quantity,Purchase Rate (INR),Selling Rate (INR),Purchase Valuation (INR),Selling Valuation (INR)\n');
       const tyres = await Tyre.find({ isArchived: false, isActive: true }).populate('companyId', 'name');
       for (const t of tyres) {
         const g1 = t.godownStock?.G1 || 0;
@@ -209,7 +209,7 @@ async function exportReportCSV(req, res, next) {
           escapeCSV(t.companyId?.name || 'Tyre'),
           escapeCSV(t.modelName),
           escapeCSV(t.size),
-          escapeCSV(t.sku),
+          escapeCSV(t.materialNumber || '-'),
           g1,
           g2,
           t.quantity,
@@ -230,7 +230,7 @@ async function exportReportCSV(req, res, next) {
           escapeCSV(a.category),
           escapeCSV(a.name),
           '-',
-          escapeCSV(a.sku),
+          '-',
           g1,
           g2,
           a.quantity,
@@ -245,7 +245,7 @@ async function exportReportCSV(req, res, next) {
     }
 
     if (type === 'low-stock') {
-      res.write('Type,Brand/Category,Item Name,Size,SKU,Godown 1 (G1),Godown 2 (G2),Total Stock,Threshold,Status\n');
+      res.write('Type,Brand/Category,Item Name,Size,Material No,Godown 1 (G1),Godown 2 (G2),Total Stock,Threshold,Status\n');
       const tyres = await Tyre.find({
         isArchived: false,
         isActive: true,
@@ -260,7 +260,7 @@ async function exportReportCSV(req, res, next) {
           escapeCSV(t.companyId?.name || 'Tyre'),
           escapeCSV(t.modelName),
           escapeCSV(t.size),
-          escapeCSV(t.sku),
+          escapeCSV(t.materialNumber || '-'),
           g1,
           g2,
           t.quantity,
@@ -284,7 +284,7 @@ async function exportReportCSV(req, res, next) {
           escapeCSV(a.category),
           escapeCSV(a.name),
           '-',
-          escapeCSV(a.sku),
+          '-',
           g1,
           g2,
           a.quantity,

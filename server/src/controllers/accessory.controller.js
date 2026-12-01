@@ -6,7 +6,7 @@ const auditService = require('../services/audit.service');
 const accessorySchema = z.object({
   name: z.string().min(2, 'Name is required'),
   category: z.enum(['Tube', 'Valve', 'Alloy wheel', 'Wheel cover', 'Balancing weight', 'Puncture kit', 'Other']),
-  sku: z.string().min(2, 'SKU is required'),
+  sku: z.string().optional(),
   purchasePricePaise: z.number().int().min(0).default(0),
   sellingPricePaise: z.number().int().min(0, 'Selling price must be positive'),
   mrpPaise: z.number().int().min(0).default(0),
@@ -82,17 +82,23 @@ async function createAccessory(req, res, next) {
   try {
     const data = accessorySchema.parse(req.body);
 
-    const existingSku = await Accessory.findOne({ sku: data.sku.toUpperCase() });
-    if (existingSku) {
-      return res.status(400).json({
-        success: false,
-        error: `Accessory with SKU "${data.sku}" already exists.`,
-      });
+    const resolvedSku = data.sku && data.sku.trim()
+      ? data.sku.trim().toUpperCase()
+      : `ACC-${Date.now().toString().slice(-6)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
+    if (data.sku && data.sku.trim()) {
+      const existingSku = await Accessory.findOne({ sku: resolvedSku });
+      if (existingSku) {
+        return res.status(400).json({
+          success: false,
+          error: `Accessory with SKU "${data.sku}" already exists.`,
+        });
+      }
     }
 
     const accessory = new Accessory({
       ...data,
-      sku: data.sku.toUpperCase(),
+      sku: resolvedSku,
     });
     await accessory.save();
 

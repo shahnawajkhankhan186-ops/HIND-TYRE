@@ -13,7 +13,7 @@ const tyreSchema = z.object({
   plyRating: z.string().optional().default(''),
   loadIndex: z.string().optional().default(''),
   speedRating: z.string().optional().default(''),
-  sku: z.string().min(2, 'SKU is required'),
+  sku: z.string().optional(),
   materialNumber: z.string().min(1, 'Material number is required'),
   purchasePricePaise: z.number().int().min(0, 'Purchase price must be positive'),
   actualPricePaise: z.number().int().min(0, 'Actual price must be positive').optional(),
@@ -154,12 +154,18 @@ async function createTyre(req, res, next) {
   try {
     const data = tyreSchema.parse(req.body);
 
-    const existingSku = await Tyre.findOne({ sku: data.sku.toUpperCase() });
-    if (existingSku) {
-      return res.status(400).json({
-        success: false,
-        error: `Tyre with SKU "${data.sku}" already exists.`,
-      });
+    const resolvedSku = data.sku && data.sku.trim()
+      ? data.sku.trim().toUpperCase()
+      : `TYRE-${Date.now().toString().slice(-6)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
+    if (data.sku && data.sku.trim()) {
+      const existingSku = await Tyre.findOne({ sku: resolvedSku });
+      if (existingSku) {
+        return res.status(400).json({
+          success: false,
+          error: `Tyre with SKU "${data.sku}" already exists.`,
+        });
+      }
     }
 
     const existingMat = await Tyre.findOne({ materialNumber: data.materialNumber.toUpperCase() });
@@ -183,7 +189,7 @@ async function createTyre(req, res, next) {
       actualPricePaise,
       minSellingPricePaise,
       mrpPaise: data.mrpPaise || actualPricePaise,
-      sku: data.sku.toUpperCase(),
+      sku: resolvedSku,
       materialNumber: data.materialNumber.toUpperCase(),
     });
     await tyre.save();

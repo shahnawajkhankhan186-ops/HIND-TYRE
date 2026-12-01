@@ -400,9 +400,8 @@ export default function NewSale() {
       const matchModel = t.modelName.toLowerCase().includes(q);
       const matchSize = t.size.toLowerCase().includes(q);
       const matchBrand = t.companyId?.name?.toLowerCase().includes(q);
-      const matchSku = t.sku.toLowerCase().includes(q);
       const matchMat = t.materialNumber?.toLowerCase().includes(q);
-      if (!matchModel && !matchSize && !matchBrand && !matchSku && !matchMat) return false;
+      if (!matchModel && !matchSize && !matchBrand && !matchMat) return false;
     }
     return true;
   });
@@ -410,7 +409,7 @@ export default function NewSale() {
   const filteredAccessories = accessories.filter((a) => {
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      return a.name.toLowerCase().includes(q) || a.sku.toLowerCase().includes(q);
+      return a.name.toLowerCase().includes(q) || a.category?.toLowerCase().includes(q);
     }
     return true;
   });
@@ -924,8 +923,7 @@ export default function NewSale() {
                               </span>
                             </div>
 
-                            <h6 className="fw-bold mb-1 text-dark">{acc.name}</h6>
-                            <div className="text-muted font-monospace extra-small mb-2">SKU: {acc.sku}</div>
+                            <h6 className="fw-bold mb-2 text-dark">{acc.name}</h6>
 
                             {/* Godown-wise stock breakdown */}
                             <div className="d-flex flex-wrap gap-1 mb-2">
