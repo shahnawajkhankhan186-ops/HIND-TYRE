@@ -53,7 +53,6 @@ export default function Tyres() {
     size: '',
     vehicleType: 'Car',
     tubeType: 'Tubeless',
-    sku: '',
     materialNumber: '',
     purchasePriceRupees: '',
     actualPriceRupees: '',
@@ -167,7 +166,6 @@ export default function Tyres() {
       size: '',
       vehicleType: 'Car',
       tubeType: 'Tubeless',
-      sku: `TYRE-${Date.now().toString().slice(-6)}`,
       materialNumber: `MAT-${Date.now().toString().slice(-6)}`,
       purchasePriceRupees: '',
       actualPriceRupees: '',
@@ -201,7 +199,6 @@ export default function Tyres() {
       size: t.size,
       vehicleType: t.vehicleType,
       tubeType: t.tubeType,
-      sku: t.sku,
       materialNumber: t.materialNumber || '',
       purchasePriceRupees: purchaseRupees,
       actualPriceRupees: actualRupees,
@@ -242,7 +239,6 @@ export default function Tyres() {
         size: formData.size,
         vehicleType: formData.vehicleType,
         tubeType: formData.tubeType,
-        sku: formData.sku.toUpperCase(),
         materialNumber: formData.materialNumber.trim().toUpperCase(),
         purchasePricePaise,
         actualPricePaise,
@@ -386,7 +382,7 @@ export default function Tyres() {
               <input
                 type="text"
                 className="form-control border-start-0"
-                placeholder="Search model, size (e.g. 185/65), SKU, material no..."
+                placeholder="Search model, size (e.g. 185/65), material no..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -522,7 +518,6 @@ export default function Tyres() {
                       <td className="text-dark fw-bold">{t.companyId?.name || 'Tyre'}</td>
                       <td>
                         <div className="text-dark fw-semibold small">{t.modelName}</div>
-                        <div className="text-muted extra-small font-monospace">SKU: {t.sku}</div>
                       </td>
                       <td className="font-monospace small">
                         {t.materialNumber ? (
@@ -662,7 +657,7 @@ export default function Tyres() {
                       />
                     </div>
 
-                    <div className="col-12 col-md-4">
+                    <div className="col-12 col-md-6">
                       <label className="form-label text-dark small fw-semibold">Tyre Size *</label>
                       <input
                         type="text"
@@ -674,19 +669,7 @@ export default function Tyres() {
                       />
                     </div>
 
-                    <div className="col-12 col-md-4">
-                      <label className="form-label text-dark small fw-semibold">Unique SKU *</label>
-                      <input
-                        type="text"
-                        className="form-control font-monospace text-uppercase"
-                        placeholder="e.g. MRF-ZAP-1856515"
-                        value={formData.sku}
-                        onChange={(e) => setFormData({ ...formData, sku: e.target.value.toUpperCase() })}
-                        required
-                      />
-                    </div>
-
-                    <div className="col-12 col-md-4">
+                    <div className="col-12 col-md-6">
                       <label className="form-label text-dark small fw-bold">Material Number *</label>
                       <input
                         type="text"

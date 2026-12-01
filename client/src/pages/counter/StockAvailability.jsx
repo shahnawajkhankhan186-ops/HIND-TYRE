@@ -115,7 +115,7 @@ export default function StockAvailability() {
               <input
                 type="text"
                 className="form-control border-start-0"
-                placeholder="Search size (185/65 R15), model name, or SKU..."
+                placeholder="Search size (185/65 R15), model name, or material no..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -225,7 +225,6 @@ export default function StockAvailability() {
                       <td className="fw-bold text-dark">{t.companyId?.name || 'Tyre'}</td>
                       <td className="text-dark fw-medium">
                         <div>{t.modelName}</div>
-                        {t.sku && <small className="text-muted extra-small font-monospace">SKU: {t.sku}</small>}
                       </td>
                       <td className="font-monospace fw-bold text-dark">{t.size}</td>
                       <td>

@@ -198,7 +198,7 @@ export default function Reports() {
                     <tr>
                       <th>Type</th>
                       <th>Brand / Description</th>
-                      <th>Size / SKU</th>
+                      <th>Size / Category</th>
                       <th className="text-center">{getGodownName('G1')}</th>
                       <th className="text-center">{getGodownName('G2')}</th>
                       <th className="text-center">Total Stock</th>
@@ -237,7 +237,7 @@ export default function Reports() {
                           <div className="text-dark fw-semibold small">{a.name}</div>
                           <div className="text-muted extra-small">{a.category}</div>
                         </td>
-                        <td className="text-dark font-monospace small">{a.sku}</td>
+                        <td className="text-dark font-monospace small">{a.category || '-'}</td>
                         <td className="text-center font-monospace">{a.godownStock?.G1 ?? 0}</td>
                         <td className="text-center font-monospace">{a.godownStock?.G2 ?? 0}</td>
                         <td className="text-center text-dark fw-bold font-monospace">{a.quantity}</td>
@@ -264,7 +264,7 @@ export default function Reports() {
                     <tr>
                       <th>Category</th>
                       <th>Item Specification</th>
-                      <th>Size / SKU</th>
+                      <th>Size / Category</th>
                       <th className="text-center">{getGodownName('G1')}</th>
                       <th className="text-center">{getGodownName('G2')}</th>
                       <th className="text-center">Total Stock</th>
@@ -299,7 +299,7 @@ export default function Reports() {
                           <div className="text-dark fw-semibold small">{a.name}</div>
                           <div className="text-muted extra-small">{a.category}</div>
                         </td>
-                        <td className="text-dark font-monospace small">{a.sku}</td>
+                        <td className="text-dark font-monospace small">{a.category || '-'}</td>
                         <td className="text-center font-monospace">{a.godownStock?.G1 ?? 0}</td>
                         <td className="text-center font-monospace">{a.godownStock?.G2 ?? 0}</td>
                         <td className="text-center font-monospace fw-bold text-dark">{a.quantity}</td>
